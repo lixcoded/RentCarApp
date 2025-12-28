@@ -1,0 +1,59 @@
+@model IEnumerable<RentCarApp.Models.TrRental>
+@{ Layout = "_Layout"; }
+
+<div style="max-width: 1000px; margin: 30px auto; padding: 20px; font-family: Arial, sans-serif;">
+    <h2 style="color: #5D4D7A; text-align: center; margin-bottom: 30px;">Riwayat Penyewaan Anda</h2>
+
+    <table style="width: 100%; border-collapse: collapse; background: white; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+        <thead>
+            <tr style="background-color: #E0CFFC; color: #5D4D7A;">
+                <th style="padding: 15px; border: 1px solid #ddd;">ID Sewa</th>
+                <th style="padding: 15px; border: 1px solid #ddd;">Mobil</th>
+                <th style="padding: 15px; border: 1px solid #ddd;">Periode</th>
+                <th style="padding: 15px; border: 1px solid #ddd;">Total Biaya</th>
+                <th style="padding: 15px; border: 1px solid #ddd;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="5" style="padding: 20px; text-align: center; color: #666;">Belum ada riwayat penyewaan.</td>
+                </tr>
+            }
+            else
+            {
+                @foreach (var item in Model)
+                {
+                    <tr style="text-align: center;">
+                        <td style="padding: 12px; border: 1px solid #ddd;">@item.Rental_id</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">@item.Car?.name</td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">
+                            @item.rental_date.ToString("dd/MM/yyyy") - @item.return_date?.ToString("dd/MM/yyyy")
+                        </td>
+                        <td style="padding: 12px; border: 1px solid #ddd; font-weight: bold;">
+                            Rp. @(item.total_price?.ToString("N0"))
+                        </td>
+                        <td style="padding: 12px; border: 1px solid #ddd;">
+                            @if (item.payment_status == true)
+                            {
+                                <span style="background: #D4EDDA; color: #155724; padding: 5px 12px; border-radius: 20px; font-size: 0.85em; font-weight: bold;">Berhasil</span>
+                            }
+                            else
+                            {
+                                <span style="background: #F8D7DA; color: #721C24; padding: 5px 12px; border-radius: 20px; font-size: 0.85em; font-weight: bold;">Pending</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+
+    @* Tombol Kembali ke Halaman Utama *@
+    <div style="margin-top: 30px; text-align: center;">
+        <a href="/" style="display: inline-block; background-color: #5D4D7A; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: bold; transition: 0.3s;">
+            Kembali ke Halaman Utama
+        </a>
+    </div>
+</div>

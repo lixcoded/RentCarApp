@@ -1,0 +1,55 @@
+@model RentCarApp.Models.MsCustomer
+@{
+    Layout = "_Layout";
+}
+
+<div style="max-width: 500px; margin: 30px auto; padding: 30px; border: 1px solid #ddd; border-radius: 10px; background: white; box-shadow: 0 4px 10px rgba(0,0,0,0.1); font-family: Arial, sans-serif;">
+    <h2 style="color: #5D4D7A; text-align: center; margin-bottom: 25px;">Registrasi ke RentCar</h2>
+
+    <form asp-action="Register" method="post">
+        @* Menampilkan error validasi jika ada *@
+        <div asp-validation-summary="All" style="color: red; font-size: 0.9em; margin-bottom: 15px; list-style: none; padding: 0;"></div>
+
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px; color: #333;">Nama Lengkap:</label>
+            <input asp-for="name" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;" />
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px; color: #333;">Email:</label>
+            <input asp-for="email" type="email" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;" />
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px; color: #333;">Nomor Telepon:</label>
+            <input asp-for="phone_number" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;" />
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px; color: #333;">Alamat:</label>
+            @* resize: none; digunakan agar kotak alamat tidak bisa ditarik oleh user *@
+            <textarea asp-for="address" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; resize: none; height: 80px;"></textarea>
+        </div>
+
+        @* Perbaikan UI Password agar seragam dengan field lainnya *@
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px; color: #333;">Password:</label>
+            <input asp-for="password" type="password" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;" />
+        </div>
+
+        <div style="margin-bottom: 25px;">
+            <label style="display: block; margin-bottom: 5px; color: #333;">Re-Password:</label>
+            <input asp-for="re_password" type="password" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;" />
+        </div>
+
+        <button type="submit" style="width: 100%; background-color: #5D4D7A; color: white; padding: 12px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 16px;">
+            Daftar Sekarang
+        </button>
+    </form>
+
+    @* Navigasi ke Halaman Login *@
+    <div style="text-align: center; margin-top: 20px; font-size: 0.9em; color: #666;">
+        Sudah punya akun? 
+        <a asp-action="Login" asp-controller="Auth" style="color: #5D4D7A; text-decoration: none; font-weight: bold;">Login disini</a>
+    </div>
+</div>

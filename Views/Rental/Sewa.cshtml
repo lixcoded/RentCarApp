@@ -1,0 +1,93 @@
+@model RentCarApp.Models.MsCar
+@{
+    Layout = "_Layout";
+}
+
+<div style="max-width: 650px; margin: 30px auto; background-color: #F9F7FD; padding: 25px; border-radius: 15px; font-family: 'Segoe UI', sans-serif; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center; color: #5D4D7A; margin-bottom: 25px;">Summary Sewa Mobil</h2>
+
+    @* Section Gambar Mobil dengan Placeholder Slide *@
+    <div style="position: relative; text-align: center; margin-bottom: 25px;">
+        @{
+            var carImages = Model.MsCarImages.ToList();
+            var firstImage = carImages.FirstOrDefault()?.image_link ?? "/images/no-image.png";
+        }
+        
+        <div style="overflow: hidden; border-radius: 12px; height: 350px; background: #eee;">
+            <img src="@firstImage" alt="@Model.name" style="width: 100%; height: 100%; object-fit: cover;" />
+        </div>
+
+        @if (carImages.Count > 1)
+        {
+            @* Navigasi Slide Sederhana (Visual Saja sesuai Gambar Referensi) *@
+            <div style="position: absolute; top: 50%; width: 100%; display: flex; justify-content: space-between; transform: translateY(-50%); padding: 0 10px; box-sizing: border-box;">
+                <span style="background: rgba(0,0,0,0.5); color: white; padding: 5px 10px; border-radius: 5px; cursor: pointer;">❮ Prev</span>
+                <span style="background: rgba(0,0,0,0.5); color: white; padding: 5px 10px; border-radius: 5px; cursor: pointer;">Next ❯</span>
+            </div>
+        }
+    </div>
+
+    @* Container Informasi *@
+            <div style="background: white; padding: 25px; border-radius: 12px; border: 1px solid #E0CFFC;">
+                <h4 style="margin-top: 0; color: #5D4D7A; border-bottom: 2px solid #E0CFFC; padding-bottom: 12px; margin-bottom: 20px;">Informasi Transaksi</h4>
+                
+                <table style="width: 100%; border-collapse: collapse;">
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 10px; font-weight: bold;">Tipe Mobil</td>
+                <td>@Model.name</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 10px; font-weight: bold;">Nama Mobil</td>
+                <td>@Model.name @Model.model @Model.year</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 10px; font-weight: bold;">Transmisi</td>
+                <td>@Model.transmission</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 10px; font-weight: bold;">Jumlah Penumpang</td>
+                <td>@Model.number_of_car_seats Penumpang</td> @* Menampilkan data Seats *@
+            </tr>
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 10px; font-weight: bold;">Nama Penyewa</td>
+                <td>@ViewBag.CustomerName</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #f1f1f1;">
+                <td style="padding: 12px 10px; font-weight: bold; color: #666;">Tanggal Sewa</td>
+                <td style="padding: 12px 10px;">
+                    @(ViewBag.Pickup is DateTime ? ((DateTime)ViewBag.Pickup).ToString("dd MMMM yyyy") : "-") 
+                    sampai 
+                    @(ViewBag.Return is DateTime ? ((DateTime)ViewBag.Return).ToString("dd MMMM yyyy") : "-")
+                </td>
+            </tr>
+            <tr style="border-bottom: 1px solid #f1f1f1;">
+                <td style="padding: 12px 10px; font-weight: bold; color: #666;">Harga Sewa</td>
+                <td style="padding: 12px 10px;">Rp. @((Model.price_per_day ?? 0).ToString("N0")) / hari</td>
+            </tr>
+            <tr>
+                <td style="padding: 15px 10px; font-weight: bold; color: #5D4D7A; font-size: 1.1em;">Total Harga Sewa</td>
+                <td style="padding: 15px 10px; font-weight: bold; color: #5D4D7A; font-size: 1.1em;">
+                    Rp. @(ViewBag.TotalHarga != null ? Convert.ToDecimal(ViewBag.TotalHarga).ToString("N0") : "0")
+                </td>
+            </tr>
+        </table>
+
+        @* Form Pengajuan Sewa *@
+        <form asp-action="ConfirmBooking" asp-controller="Rental" method="post" style="margin-top: 25px;">
+            @* Data Hidden agar dapat diproses oleh Controller *@
+            <input type="hidden" name="Car_id" value="@Model.Car_id" />
+            <input type="hidden" name="rental_date" value='@(ViewBag.Pickup is DateTime ? ((DateTime)ViewBag.Pickup).ToString("yyyy-MM-dd") : "")' />
+            <input type="hidden" name="return_date" value='@(ViewBag.Return is DateTime ? ((DateTime)ViewBag.Return).ToString("yyyy-MM-dd") : "")' />
+            <input type="hidden" name="total_price" value="@ViewBag.TotalHarga" />
+
+            <div style="display: flex; gap: 10px;">
+                <a href="/" style="flex: 1; text-align: center; background-color: #eee; color: #333; padding: 12px; text-decoration: none; border-radius: 8px; font-weight: bold; border: 1px solid #ccc;">
+                    Kembali
+                </a>
+                <button type="submit" style="flex: 2; background-color: #FFB3BA; color: white; padding: 12px; border: none; border-radius: 8px; font-weight: bold; font-size: 1.1em; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 10px rgba(255, 179, 186, 0.4);">
+                    Sewa
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

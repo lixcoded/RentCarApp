@@ -1,0 +1,63 @@
+@{
+    ViewData["Title"] = "Kontak Kami";
+    Layout = "_Layout";
+}
+
+<div style="max-width: 900px; margin: 40px auto; font-family: 'Segoe UI', sans-serif;">
+    <div style="text-align: center; margin-bottom: 40px;">
+        <h1 style="color: #5D4D7A;">Hubungi Kami</h1>
+        <p style="color: #666;">Punya pertanyaan atau butuh bantuan dalam penyewaan mobil? Kami siap membantu Anda.</p>
+    </div>
+
+    <div style="display: flex; gap: 30px; flex-wrap: wrap;">
+        @* Informasi Kontak *@
+        <div style="flex: 1; min-width: 300px; background-color: #F9F7FD; padding: 30px; border-radius: 15px; border-left: 5px solid #5D4D7A;">
+            <h3 style="color: #5D4D7A; margin-top: 0;">Informasi Kontak</h3>
+            
+            <div style="margin-bottom: 20px;">
+                <p style="font-weight: bold; margin-bottom: 5px; color: #5D4D7A;">📍 Alamat</p>
+                <p style="margin: 0; color: #444;">Jl. RentCar No. 123, Jakarta Selatan, Indonesia</p>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <p style="font-weight: bold; margin-bottom: 5px; color: #5D4D7A;">📞 Telepon / WhatsApp</p>
+                <p style="margin: 0; color: #444;">+62 812-3456-7890</p>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <p style="font-weight: bold; margin-bottom: 5px; color: #5D4D7A;">✉️ Email</p>
+                <p style="margin: 0; color: #444;">support@rentcar.com</p>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <p style="font-weight: bold; margin-bottom: 5px; color: #5D4D7A;">⏰ Jam Operasional</p>
+                <p style="margin: 0; color: #444;">Senin - Minggu: 08.00 - 21.00 WIB</p>
+            </div>
+        </div>
+
+        @* Form Kirim Pesan *@
+        <div style="flex: 1; min-width: 300px; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #E0CFFC;">
+            <h3 style="color: #5D4D7A; margin-top: 0;">Kirim Pesan</h3>
+            <form>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; color: #666;">Nama Lengkap</label>
+                    <input type="text" placeholder="Masukkan nama Anda" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;" />
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; color: #666;">Email</label>
+                    <input type="email" placeholder="Masukkan email Anda" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;" />
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; color: #666;">Pesan</label>
+                    <textarea rows="4" placeholder="Tuliskan pesan Anda..." style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; resize: none;"></textarea>
+                </div>
+
+                <button type="button" onclick="alert('Pesan berhasil dikirim!')" style="width: 100%; background-color: #FFB3BA; color: #333; padding: 12px; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; transition: 0.3s;">
+                    Kirim Pesan
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
